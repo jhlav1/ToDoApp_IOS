@@ -31,7 +31,27 @@ struct ContentView: View {
                 .padding()
 
                 List(viewModel.todos) { todo in
-                    Text(todo.title)
+                    //Text(todo.title)
+                    HStack {
+
+                            Button {
+
+                                viewModel.toggleTask(id: todo.id)
+
+                            } label: {
+
+                                Image(
+                                    systemName:
+                                        todo.isCompleted
+                                    ? "checkmark.circle.fill"
+                                    : "circle"
+                                )
+                            }
+
+                            Text(todo.title)
+                                .strikethrough(todo.isCompleted)
+                        }
+                    
                 }
             }
             .navigationTitle("ToDo App")
