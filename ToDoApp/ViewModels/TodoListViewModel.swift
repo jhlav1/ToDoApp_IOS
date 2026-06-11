@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 class TodoListViewModel: ObservableObject {
     @Published var todos: [TodoItem] = []
@@ -26,6 +27,12 @@ class TodoListViewModel: ObservableObject {
             todos[index].isCompleted.toggle()
         }
     }
+    
+    func deleteTodo(at offsets: IndexSet) {
+        todos.remove(atOffsets: offsets)
+    }
+    
+    
     
     
 }

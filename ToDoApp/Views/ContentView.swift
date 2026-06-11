@@ -29,8 +29,37 @@ struct ContentView: View {
                     }
                 }
                 .padding()
+                
+                List {
 
-                List(viewModel.todos) { todo in
+                    ForEach(viewModel.todos) { todo in
+
+                        HStack {
+
+                            Button {
+
+                                viewModel.toggleTask(id: todo.id)
+
+                            } label: {
+
+                                Image(
+                                    systemName:
+                                        todo.isCompleted
+                                    ? "checkmark.circle.fill"
+                                    : "circle"
+                                )
+                            }
+
+                            Text(todo.title)
+                                .strikethrough(todo.isCompleted)
+                        }
+                    }
+                    .onDelete(perform: viewModel.deleteTodo)
+                }
+                
+                // list uppdated
+
+                /*List(viewModel.todos) { todo in
                     //Text(todo.title)
                     HStack {
 
@@ -52,7 +81,7 @@ struct ContentView: View {
                                 .strikethrough(todo.isCompleted)
                         }
                     
-                }
+                } */// end List
             }
             .navigationTitle("ToDo App")
         }
